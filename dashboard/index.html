@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by what their launch would be worth</title>
+<title>Token Radar: every pre-token protocol in the snapshot, ranked by what its launch would be worth</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<!--
+  Token Radar, model radar-3. The page below is rendered by app.js from data.js, which main.ts
+  writes from the sealed DefiLlama snapshot; nothing is fetched and no protocol is named in code.
+  The model, stated once here and again on the page: a pre-token protocol's implied value is its
+  TVL times the median market-cap/TVL multiple of its category's launched peers (calibrated from
+  the snapshot on every run, shrunk toward the global median by peer count), times a growth factor
+  from its seven-day TVL change (clamped at -60% to +120%, weight one half), times a maturity
+  factor from how long it has run with no token (0.60 at birth to 1.00 at three years). Every
+  pre-token protocol the snapshot records is valued: the launch candidates (the house watchlist
+  and the early finds that pass the screens) form the ranked board, and the records the screens
+  set aside form a watch class in its own view, each carrying its value and the reason on its
+  face. Protocols whose token already trades stand in their own view at the market's own values:
+  they are the calibration evidence, never ranked as launches.
+-->
 <a class="skip" href="#board">Skip to the board</a>
 <main id="board" tabindex="-1" aria-busy="true"></main>
 <script src="../data.js"></script>

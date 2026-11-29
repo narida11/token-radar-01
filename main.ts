@@ -1,8 +1,8 @@
-// Token Radar entrypoint (model radar-2). Node 22, standard library only.
+// Token Radar entrypoint (model radar-3). Node 22, standard library only.
 //
 // What this program does, in order:
 //   1. reads the sealed DefiLlama snapshot (default /input/snapshot.json, or --input <file|dir>);
-//   2. scores every pre-token protocol with the calibrated model in lib/model.ts;
+//   2. scores every pre-token protocol the snapshot records with the model in lib/model.ts;
 //   3. writes the ranked board to board.json and the dashboard's data to data.js in the output dir;
 //   4. copies this repository's dashboard/ and screenshots/ beside them;
 //   5. re-reads the board it just wrote and verifies it against the gate's shape itself, so a board
@@ -96,6 +96,7 @@ const written = JSON.parse(readFileSync(join(outDir, 'board.json'), 'utf8')) as 
 const covered = snapshot.watchlist.filter((s) => written.rows.some((r) => r.slug === s)).length;
 const top = written.rows[0];
 const bottom = written.rows[written.rows.length - 1];
+const c = radar.counts;
 
 // The dossier is written last: the scorer rebuilds it from this output and compares bytes.
 writeFileSync(
@@ -104,8 +105,8 @@ writeFileSync(
 );
 
 process.stdout.write(
-  `token radar: ${snapshot.protocols.length} protocols read, ${snapshot.watchlist.length} on the watchlist\n` +
-    `token radar: board of ${board.length} rows (${radar.early_size} early finds, ${radar.live_size} live tokens set aside), watchlist coverage ${covered}/${snapshot.watchlist.length}\n` +
+  `token radar: ${c.protocols} protocols read, ${c.pre_token} of them pre-token, ${snapshot.watchlist.length} on the watchlist\n` +
+    `token radar: board of ${board.length} rows (${c.watchlist} watchlist, ${c.early} early finds, ${c.watch} watched), watchlist coverage ${covered}/${snapshot.watchlist.length}, ${c.live} live tokens set aside\n` +
     `token radar: implied values run from $${top?.implied_value_usd.toLocaleString('en-US')} (${top?.slug}) down to $${bottom?.implied_value_usd.toLocaleString('en-US')} (${bottom?.slug})\n` +
     `token radar: wrote board.json, data.js, dashboard/, screenshots/ (${shots.length} images) and dossier.json to ${outDir}\n`,
 );
